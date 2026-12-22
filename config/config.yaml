@@ -1,0 +1,13 @@
+
+download:
+  directory: "./downloads"
+  max_file_size_mb: 500
+  max_concurrent_downloads: 2
+
+telegram:
+  bot_token_env: "DOWNBOT_TELEGRAM_TOKEN"  
+  authorized_users: []
+
+http:
+  timeout: 10
+  retries: 2

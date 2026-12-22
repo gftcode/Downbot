@@ -1,0 +1,18 @@
+# This file serves as a demo and for testing customization. Have fun :)
+
+# It's here serve as to configure your donwload folder 
+# Where the files downloaded by bot
+download:
+  directory: "./downloads"
+  max_file_size_mb: 500
+  max_concurrent_downloads: 2
+
+# It's here to configure your TOKEN (replace with your actual bot token [on env or here])
+# DON'T SHARE THAT LOL
+telegram:
+  bot_token_env: "DOWNBOT_TELEGRAM_TOKEN"  
+  authorized_users: []
+
+# You can modify that file without any problem
+
+
