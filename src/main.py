@@ -1,8 +1,4 @@
-from config.loader import load_config
-from validation.url import validate_url
+from downloader.downloader import download
 
-config = load_config()
-print(config)
-
-is_online: bool = validate_url("https://google.com") # example
-print(is_online)
+# TODO: Make the file for set url in terminal (future)
+download("https://samplelib.com/jpeg/sample-5mb.jpg") 
