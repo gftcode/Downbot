@@ -4,7 +4,7 @@ from pathlib import Path
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 CONFIG_PATH_YAML = CONFIG_DIR / "config.yaml"
 
-def validate_config_path():
+def get_valid_config_file():
     if not CONFIG_PATH_YAML.exists():
         example_path = CONFIG_DIR / "config_example.yaml"
 
