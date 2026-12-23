@@ -1,6 +1,6 @@
 # This file serves as a demo and for testing customization. Have fun :)
 
-# It's here serve as to configure your donwload folder 
+# It's here serve as to configure your donwload folder
 # Where the files downloaded by bot
 download:
   directory: "./downloads"
@@ -10,8 +10,14 @@ download:
 # It's here to configure your TOKEN (replace with your actual bot token [on env or here])
 # DON'T SHARE THAT LOL
 telegram:
-  bot_token_env: "DOWNBOT_TELEGRAM_TOKEN"  
+  bot_token_env: "DOWNBOT_TELEGRAM_TOKEN"
   authorized_users: []
+
+http:
+  timeout: 10
+  retries: 2
+  redirection: true
+  supported_schemes: ("http", "https", "ssh")
 
 # You can modify that file without any problem
 # I recommend you see the Code for to modify that file
