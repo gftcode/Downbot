@@ -14,12 +14,12 @@ dynamic = ["dependencies"]
 dev = ["pytest==9.2.0"]
 
 [project.scripts]
-downbot = "cli.commands:main"
+downbot = "adapters.cli.commands:main"
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["cli*", "config*", "downloader*", "validation*"]
+include = ["adapters*", "config*", "downloader*", "validation*"]
 namespaces = false

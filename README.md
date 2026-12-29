@@ -1,128 +1,158 @@
 # Downbot
 
-**A lightweight downloader for personal home servers.**
+Downbot is a lightweight command-line file downloader for personal home servers and homelabs.
 
-Downbot is an experimental, self-hosted project designed to make downloading files to a home server simple and convenient. Its initial goal is straightforward: provide a small Python application that receives a file URL, downloads the resource, and stores it locally so it can be used by other services or accessed later.
+It validates an HTTP or HTTPS URL, streams the file to disk, shows download progress, and saves the file in a configured download directory.
 
-The project is aimed primarily at **home-server and homelab users** who want a simple way to bring content onto their own server — for example, downloading documents, ebooks, images, or other files for personal use.
+## Requirements
 
-> **Status: Beta**
->
-> Downbot is currently an early beta. It is not yet a polished, install-and-use application: the download URL must be set directly in `src/main.py` before running it. A command-line interface and other ways to submit download requests are planned for the future.
+- Python 3.10 or newer
+- `pip`
+- Linux or macOS is recommended for the provided Bash wrapper
 
-## Why Downbot?
+## Installation
 
-On a personal server, getting a file from the internet onto the machine can involve connecting over SSH, running a download command, or transferring it manually from another device.
-
-Downbot explores a small, self-hosted alternative: a dedicated application that handles the download process and keeps the implementation organized so it can grow over time.
-
-It is intentionally focused on personal and home-server use. It is **not intended to replace production-grade download infrastructure**, nor to compete with mature server-side transfer tools such as `scp`, `curl`, or `wget` in environments where those tools are already the better fit.
-
-## Current functionality
-
-The beta currently includes:
-
-- Downloading a resource from a URL over HTTP.
-- Basic URL validation before starting a download.
-- Streaming the response to a local file instead of loading the entire file into memory.
-- Creating a downloads directory when needed.
-- YAML-based configuration loading.
-- Initial unit tests for URL validation, configuration loading, and downloader behavior.
-
-## How it works today
-
-At this stage, the URL is hardcoded in `src/main.py`:
-
-```python
-from downloader.downloader import download
-
-download("https://example.com/file.pdf")
-```
-
-When the application runs, it validates the URL and downloads the response into the project's `downloads/` directory.
-
-The current downloader uses HTTPX for the streamed HTTP request. The URL validation currently uses a HEAD request through Requests.
-
-## Getting started
-
-### Requirements
-
-- Python 3
-- pip
-
-### Install dependencies
-
-Clone the repository and enter the project directory:
+Clone the repository and enter it:
 
 ```bash
 git clone https://github.com/gftcode/Downbot.git
 cd Downbot
 ```
 
-Install the project dependencies:
+Create a virtual environment and install Downbot in editable mode:
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
 ```
 
-### Set the download URL
-
-Open `src/main.py` and replace the example URL with the direct URL of a file you are authorized to download:
-
-```python
-from downloader.downloader import download
-
-download("https://example.com/file.pdf")
-```
-
-Run the application from the repository root:
+Confirm the installation:
 
 ```bash
-PYTHONPATH=src python src/main.py
-```
-
-Downloaded files are currently written to the `downloads/` directory in the project root.
-
-### Run tests
-
-Install the development dependencies:
-
-```bash
-pip install -r requirements-dev.txt
-```
-
-Run the test suite:
-
-```bash
-PYTHONPATH=src pytest
+downbot --help
 ```
 
 ## Configuration
 
-The repository includes `config/config.yaml` and an example configuration at `config/config_example.yaml`.
+Downbot reads `config/config.yaml` from the repository.
 
-The configuration loader reads the YAML configuration, with a fallback to the example file when the main configuration file is absent. The beta does not yet apply every setting to the download process. In particular, the download directory is currently defined directly in the downloader code, and options such as maximum file size, concurrency, retries, and redirection are not fully implemented.
+Copy the example if it does not exist:
 
-## Planned direction
+```bash
+cp config/config_example.yaml config/config.yaml
+```
 
-The beta is the foundation for a more flexible downloader. Possible future improvements include:
+Set an absolute download directory in `config/config.yaml`:
 
-- **CLI:** provide commands to submit URLs and manage downloads without editing Python source code.
-- **Reusable core:** keep download, validation, and file-integrity logic independent from the interface used to control the application.
-- **Server mode:** allow Downbot to run as a background service and accept requests from other clients.
-- **Integrations:** explore optional adapters for platforms such as Telegram or Discord, without making any one platform mandatory.
-- **Content discovery:** investigate searching for content by title and retrieving it from legitimate, authorized sources.
-- **Home-server integrations:** explore workflows that organize downloaded files for services such as Kavita.
+```yaml
+download:
+  directory: "/srv/downbot/downloads"
+```
 
-These are ideas for future development, not features available in the current beta.
+The directory is created automatically if it does not exist.
+
+An absolute path is recommended for consistent behavior when the command is run outside the repository directory.
+
+If `config/config.yaml` is missing, Downbot loads `config/config_example.yaml` and emits a warning. Relative directories are resolved from the directory where the command is executed.
+
+## Download a file
+
+Use the URL of a file you own or are authorized to download:
+
+```bash
+downbot download "https://example.com/files/document.pdf"
+```
+
+Example output:
+
+```text
+Starting download: https://example.com/files/document.pdf
+Downloading: 100.0% (12345/12345 bytes)
+Download complete. File saved to: /srv/downbot/downloads/document/document.pdf
+```
+
+The last URL path segment is used as the filename. A subdirectory named after the filename stem is created inside the configured download directory.
+
+## Run from any directory
+
+### Option 1: Bash wrapper
+
+The repository wrapper does not require activating the virtual environment:
+
+```bash
+/absolute/path/to/Downbot/downbot.sh download "https://example.com/files/document.pdf"
+```
+
+For example:
+
+```bash
+~/Downbot/downbot.sh download "https://example.com/files/document.pdf"
+```
+
+You can make the wrapper available as `downbot` by creating a symbolic link:
+
+```bash
+chmod +x /absolute/path/to/Downbot/downbot.sh
+sudo ln -s /absolute/path/to/Downbot/downbot.sh /usr/local/bin/downbot
+```
+
+Then run it from any directory:
+
+```bash
+downbot --help
+downbot download "https://example.com/files/document.pdf"
+```
+
+If you move or rename the repository, replace the symbolic link with the new wrapper path.
+
+### Option 2: Shell alias
+
+Add this line to `~/.bashrc` or `~/.zshrc`, replacing the path as needed:
+
+```bash
+alias downbot="/absolute/path/to/Downbot/downbot.sh"
+```
+
+Reload the shell configuration:
+
+```bash
+source ~/.bashrc
+```
+
+For Zsh:
+
+```bash
+source ~/.zshrc
+```
+
+## Run directly during development
+
+With the virtual environment activated:
+
+```bash
+python src/main.py download "https://example.com/files/document.pdf"
+```
+
+## Run tests
+
+```bash
+source .venv/bin/activate
+python -m pytest
+```
+
+## How it works
+
+- URL validation uses a HEAD request and accepts only configured HTTP schemes.
+- HTTPX streams the download response instead of loading the complete file into memory.
+- Download progress is reported when the server provides a `Content-Length` header.
+- Configuration is loaded from YAML.
+
+The maximum file size, concurrency, retry, and Telegram settings in the example configuration are not yet implemented in the download command.
 
 ## Intended use
 
-Downbot is designed for personal home servers and homelabs. Use it to download files that you own, are authorized to access, or that are otherwise legally available for download. The project does not provide content hosting, a book catalog, or a search engine at this stage.
-
-## Contributing
-
-Downbot is an evolving project. Bug reports, suggestions, and contributions are welcome. Please keep in mind that the current beta is still under active development and its interfaces and internal structure may change.
+Use Downbot only for files that you own, are authorized to access, or that are otherwise legally available for download.
 
 ## License
 
