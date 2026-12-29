@@ -11,4 +11,4 @@ http:
   timeout: 10
   retries: 2
   redirection: true
-  supported_schemes: ("http", "https", "ssh")
+  supported_schemes: ("http", "https")
