@@ -15,8 +15,8 @@ def get_valid_config_file():
             )
         
         warnings.warn(
-            f"[WARNING] {CONFIG_PATH_YAML} not found; loading the example configuration "
-            f"{example_path}. Copy the example to config.yaml to customize it.",
+            f"[WARNING] {CONFIG_PATH_YAML} not found; loading the example configuration\n"
+            f"{example_path}. Copy the example to config.yaml to customize it.\n",
             stacklevel=1,
         )
         return example_path

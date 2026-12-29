@@ -5,7 +5,7 @@ def test_load_config_loads_yaml_file(tmp_path, monkeypatch):
     config_file = tmp_path / "config.yaml"
     config_file.write_text(
         "download:\n"
-        "  directory: ./downloads\n"
+        "  directory: .downloads\n"
         "  max_concurrent_downloads: 2\n",
         encoding="utf-8",
     )
@@ -15,7 +15,7 @@ def test_load_config_loads_yaml_file(tmp_path, monkeypatch):
 
     assert config == {
         "download": {
-            "directory": "./downloads",
-            "max_concurrent_downloads": 2,
+            "directory": ".downloads",
+            "max_concurrent_downloads": 2
         }
     }

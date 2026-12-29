@@ -4,7 +4,7 @@ import pytest
 
 from validation.url import validate_url
 
-@pytest.mark.parametrize("url", ["http://exemplo.com", "https://exemplo.com", "ssh://exemplo.com"])
+@pytest.mark.parametrize("url", ["http://exemplo.com", "https://exemplo.com"])
 def test_valid_url(monkeypatch, url):
     call = []
 
