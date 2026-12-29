@@ -1,13 +1,18 @@
 
-import shutil
-from urllib.parse import urlsplit
-from config.loader import load_config
-from validation.url import validate_url
+from collections.abc import Callable
 from pathlib import Path
+from urllib.parse import urlsplit
+
 import httpx
 
+from config.loader import load_config
+from validation.url import validate_url
 
-def download(url: str):
+
+def download(
+    url: str,
+    on_progress: Callable[[int, int | None], None] | None = None,
+) -> Path:
     if not validate_url(url):
         raise ValueError("Invalid URL")
 
@@ -21,13 +26,19 @@ def download(url: str):
 
     with httpx.stream("GET", url) as response:
         response.raise_for_status()
-        
+
+        content_length = response.headers.get("content-length")
+        total_bytes = int(content_length) if content_length is not None else None
         target_dir = create_folder_from_filename(filename, download_dir)
         file_path = target_dir / filename
 
         with file_path.open("wb") as f:
+            downloaded_bytes = 0
             for chunk in response.iter_bytes():
                 f.write(chunk)
+                downloaded_bytes += len(chunk)
+                if on_progress is not None:
+                    on_progress(downloaded_bytes, total_bytes)
 
     return file_path
 

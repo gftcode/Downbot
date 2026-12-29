@@ -1,4 +1,5 @@
-from downloader.downloader import download
+from adapters.cli.commands import main
 
-# TODO: Make the file for set url in terminal (future)
-download("https://samplelib.com/jpeg/sample-5mb.jpg") 
+
+if __name__ == "__main__":
+    raise SystemExit(main())

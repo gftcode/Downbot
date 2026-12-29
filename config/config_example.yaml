@@ -1,14 +1,13 @@
-# This file serves as a demo and for testing customization. Have fun :)
+# This file is a demo and can be used to test custom configuration.
 
-# It's here serve as to configure your donwload folder
-# Where the files downloaded by bot
+# Configure the folder where downloaded files are saved.
 download:
   directory: "./downloads"
   max_file_size_mb: 500
   max_concurrent_downloads: 2
 
-# It's here to configure your TOKEN (replace with your actual bot token [on env or here])
-# DON'T SHARE THAT LOL
+# Configure the Telegram token environment variable.
+# Keep your actual bot token secret and out of source control.
 telegram:
   bot_token_env: "DOWNBOT_TELEGRAM_TOKEN"
   authorized_users: []
@@ -19,6 +18,5 @@ http:
   redirection: true
   supported_schemes: ("http", "https")
 
-# You can modify that file without any problem
-# I recommend you see the Code for to modify that file
+# You can safely modify this file to match your setup.
 
