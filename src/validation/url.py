@@ -11,7 +11,7 @@ def validate_url(url: str) -> bool:
     if not parsed.netloc:
         return False
 
-    http = load_config()["http"]
+    http = load_config()["http"]  # pyright: ignore[reportIndexIssue]
     schemes_supported = http["supported_schemes"]
 
     if parsed.scheme not in schemes_supported:

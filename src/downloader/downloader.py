@@ -59,4 +59,4 @@ def get_name_in_url(url: str) -> str:
 
 def get_download_directory() -> Path:
     config = load_config()
-    return Path(config["download"]["directory"]).expanduser()
+    return Path(config["download"]["directory"]).expanduser()  # pyright: ignore[reportIndexIssue]

@@ -1,3 +1,3 @@
 """
-Command-line interface for Downbot and Another interfaces (externals, ex: Telegram)
+Command-line interface for Downbot 
 """
